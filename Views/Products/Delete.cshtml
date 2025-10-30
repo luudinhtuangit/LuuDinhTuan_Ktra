@@ -1,0 +1,20 @@
+@model ProductManagement.Models.Product
+
+@{
+    ViewData["Title"] = "Delete Product";
+}
+
+<h1>Delete Product</h1>
+
+<h3>Bạn có chắc chắn muốn xóa sản phẩm này?</h3>
+<div>
+    <h4>@Model.Name</h4>
+    <p>Giá: @Model.Price</p>
+    <p>Mô tả: @Model.Description</p>
+
+    <form asp-action="DeleteConfirmed" method="post">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Xóa" class="btn btn-danger" /> |
+        <a asp-action="Index" class="btn btn-secondary">Trở lại</a>
+    </form>
+</div>
